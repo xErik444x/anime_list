@@ -7,20 +7,24 @@ Sitio estático para anotar los animes que tengo pendientes, vistos o en curso. 
 Editá `animes.json` y agregá un objeto al array:
 
 ```json
-[
-  {
-    "titulo": "Frieren: Beyond Journey's End",
-    "imagen": "https://example.com/frieren.jpg",
-    "estado": "pendiente",
-    "nota": "Recomendado por un amigo"
-  }
-]
+{
+  "animes": [
+    {
+      "titulo": "Tierra, sangre, conocimiento: Sobre el movimiento de la Tierra",
+      "tituloOriginal": "Chi: Chikyuu no Undou ni Tsuite",
+      "imagen": "https://cdn.myanimelist.net/images/anime/1749/145922.jpg",
+      "estado": "pendiente",
+      "plataforma": "Netflix",
+      "link": "https://www.netflix.com/title/81765022"
+    }
+  ]
+}
 ```
 
 - `titulo`: nombre del anime.
 - `imagen`: URL de la imagen de portada.
 - `estado`: `pendiente`, `viendo` o `visto`.
-- `nota`: texto libre.
+- `tituloOriginal`, `plataforma`, `link` (opcionales): título original, dónde verlo y link directo (botón "Ver en ...").
 
 ## Activar GitHub Pages
 

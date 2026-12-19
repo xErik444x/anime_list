@@ -5,24 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mis Animes Pendientes</title>
   <meta name="description" content="Lista personal de animes pendientes, viendo y vistos.">
-  <meta name="theme-color" content="#0f1020">
+  <meta name="theme-color" content="#000000">
 
   <!-- Google Font (con fallback a fuentes del sistema definido en styles.css) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- Cabecera con degradado, título y contador -->
-  <header class="hero">
-    <div class="hero__inner">
-      <h1 class="hero__title">Mis Animes Pendientes</h1>
-      <p class="hero__sub">Todo lo que quiero ver, en un solo lugar.</p>
-      <p class="hero__counter" id="contador" aria-live="polite">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <h1 class="topbar__title">Mis Animes Pendientes</h1>
+      <p class="topbar__counter" id="contador" aria-live="polite">
         <span class="pill"><strong id="cnt-total">–</strong> en total</span>
         <span class="pill pill--pending"><strong id="cnt-pendientes">–</strong> pendientes</span>
       </p>
@@ -31,6 +29,7 @@
 
   <main id="contenido" class="container">
     <!-- Barra de herramientas: búsqueda + filtros -->
+    <h2 class="section-title">Mi lista</h2>
     <section class="toolbar" aria-label="Búsqueda y filtros">
       <div class="search">
         <label for="buscar" class="sr-only">Buscar anime por título</label>

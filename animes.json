@@ -1,52 +1,12 @@
 {
   "animes": [
     {
-      "titulo": "Frieren: Más allá del viaje final",
-      "imagen": "",
+      "titulo": "Tierra, sangre, conocimiento: Sobre el movimiento de la Tierra",
+      "tituloOriginal": "Chi: Chikyuu no Undou ni Tsuite",
+      "imagen": "https://cdn.myanimelist.net/images/anime/1749/145922.jpg",
       "estado": "pendiente",
-      "nota": "Una maga elfa revisita el mundo tras la muerte de sus compañeros. Melancólica y muy bella."
-    },
-    {
-      "titulo": "Vinland Saga",
-      "imagen": "",
-      "estado": "pendiente",
-      "nota": "Venganza vikinga que se transforma en una historia sobre la paz y la redención."
-    },
-    {
-      "titulo": "Mob Psycho 100",
-      "imagen": "",
-      "estado": "viendo",
-      "nota": "Un chico con poderes psíquicos enormes que intenta llevar una vida normal. Del creador de One Punch Man."
-    },
-    {
-      "titulo": "Steins;Gate",
-      "imagen": "",
-      "estado": "pendiente",
-      "nota": "Viajes en el tiempo y teorías de conspiración en un thriller de ciencia ficción con giros memorables."
-    },
-    {
-      "titulo": "Monster",
-      "imagen": "",
-      "estado": "pendiente",
-      "nota": "Un cirujano brillante persigue a un asesino que él mismo salvó. Thriller psicológico de ritmo pausado."
-    },
-    {
-      "titulo": "Cowboy Bebop",
-      "imagen": "",
-      "estado": "visto",
-      "nota": "Cazarrecompensas en una nave espacial con jazz, western y una banda sonora excelente."
-    },
-    {
-      "titulo": "Made in Abyss",
-      "imagen": "",
-      "estado": "pendiente",
-      "nota": "Exploradores descienden a un abismo lleno de peligros y criaturas. Atmósfera oscura y fascinante."
-    },
-    {
-      "titulo": "Odd Taxi",
-      "imagen": "",
-      "estado": "pendiente",
-      "nota": "Un taxista de animal antropomórfico se ve envuelto en un misterio criminal. Guion muy ingenioso."
+      "plataforma": "Netflix",
+      "link": "https://www.netflix.com/title/81765022"
     }
   ]
 }

@@ -51,6 +51,15 @@
     return (letras.join('') || '?').toUpperCase();
   }
 
+  /** Devuelve la URL solo si es http(s); si no, ''. */
+  function urlSegura(v) {
+    if (typeof v !== 'string' || !v.trim()) return '';
+    try {
+      const u = new URL(v.trim());
+      return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : '';
+    } catch (_) { return ''; }
+  }
+
   /** Valida y limpia cada entrada del JSON. */
   function limpiar(raw) {
     if (!raw || typeof raw.titulo !== 'string' || !raw.titulo.trim()) return null;
@@ -60,6 +69,9 @@
       imagen: typeof raw.imagen === 'string' ? raw.imagen.trim() : '',
       estado,
       nota: typeof raw.nota === 'string' ? raw.nota.trim() : '',
+      tituloOriginal: typeof raw.tituloOriginal === 'string' ? raw.tituloOriginal.trim() : '',
+      link: urlSegura(raw.link),
+      plataforma: typeof raw.plataforma === 'string' ? raw.plataforma.trim() : '',
     };
   }
 
@@ -76,9 +88,9 @@
   function crearTarjeta(a, i) {
     const card = el('article', 'card');
     card.style.animationDelay = Math.min(i, 20) * 30 + 'ms';
-    card.tabIndex = 0; // permite ver el foco/hover con teclado
 
-    // Imagen con fallback si no carga
+    // Póster (2/3) con fallback si no carga
+    const poster = el('div', 'card__poster');
     if (a.imagen) {
       const img = document.createElement('img');
       img.className = 'card__img';
@@ -88,20 +100,39 @@
       img.referrerPolicy = 'no-referrer';
       img.addEventListener('error', () => img.replaceWith(crearPlaceholder(a.titulo)), { once: true });
       img.src = a.imagen;
-      card.appendChild(img);
+      poster.appendChild(img);
     } else {
-      card.appendChild(crearPlaceholder(a.titulo));
+      poster.appendChild(crearPlaceholder(a.titulo));
+    }
+    poster.appendChild(el('span', 'badge badge--' + a.estado, ESTADOS[a.estado]));
+
+    const etiqueta = a.plataforma ? 'Ver en ' + a.plataforma : 'Ver ahora';
+    if (a.link) {
+      const pl = el('a', 'card__posterlink');
+      pl.href = a.link;
+      pl.target = '_blank';
+      pl.rel = 'noopener noreferrer';
+      pl.setAttribute('aria-label', etiqueta + ': ' + a.titulo + ' (se abre en una pestaña nueva)');
+      pl.appendChild(poster);
+      card.appendChild(pl);
+    } else {
+      card.appendChild(poster);
     }
 
-    // Insignia de estado
-    card.appendChild(el('span', 'badge badge--' + a.estado, ESTADOS[a.estado]));
-
-    // Título (y nota opcional) sobre degradado
+    // Título y meta debajo del póster
     const info = el('div', 'card__info');
     info.appendChild(el('h3', 'card__title', a.titulo));
+    if (a.tituloOriginal) info.appendChild(el('p', 'card__original', a.tituloOriginal));
     if (a.nota) info.appendChild(el('p', 'card__nota', a.nota));
     card.appendChild(info);
 
+    if (a.link) {
+      const b = el('a', 'btn card__btn', etiqueta);
+      b.href = a.link;
+      b.target = '_blank';
+      b.rel = 'noopener noreferrer';
+      card.appendChild(b);
+    }
     return card;
   }
 
