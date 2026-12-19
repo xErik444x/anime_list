@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis Animes Pendientes</title>
+  <meta name="description" content="Lista personal de animes pendientes, viendo y vistos.">
+  <meta name="theme-color" content="#0f1020">
+
+  <!-- Google Font (con fallback a fuentes del sistema definido en styles.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Cabecera con degradado, título y contador -->
+  <header class="hero">
+    <div class="hero__inner">
+      <h1 class="hero__title">Mis Animes Pendientes</h1>
+      <p class="hero__sub">Todo lo que quiero ver, en un solo lugar.</p>
+      <p class="hero__counter" id="contador" aria-live="polite">
+        <span class="pill"><strong id="cnt-total">–</strong> en total</span>
+        <span class="pill pill--pending"><strong id="cnt-pendientes">–</strong> pendientes</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <!-- Barra de herramientas: búsqueda + filtros -->
+    <section class="toolbar" aria-label="Búsqueda y filtros">
+      <div class="search">
+        <label for="buscar" class="sr-only">Buscar anime por título</label>
+        <svg class="search__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/>
+        </svg>
+        <input id="buscar" type="search" placeholder="Buscar por título…" autocomplete="off">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por estado">
+        <!-- Los chips se generan en app.js -->
+      </div>
+    </section>
+
+    <p class="results-info" id="info" aria-live="polite"></p>
+
+    <!-- Aquí app.js pinta skeletons, tarjetas, estado vacío o error -->
+    <div id="grid" class="grid" aria-busy="true"></div>
+    <div id="mensaje" class="state" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con HTML, CSS y JS puros · Datos desde <code>animes.json</code></p>
+  </footer>
+
+  <noscript><p class="state" style="margin:2rem auto">Necesitas activar JavaScript para ver la lista.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>

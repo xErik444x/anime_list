@@ -1,0 +1,251 @@
+/* ==========================================================
+   Mis Animes Pendientes — estilos
+   Tema oscuro, variables CSS, sin dependencias.
+   ========================================================== */
+
+:root {
+  --bg: #0b0c18;
+  --bg-2: #14152a;
+  --surface: #1a1c35;
+  --border: rgba(255, 255, 255, .08);
+  --text: #eceefb;
+  --muted: #9a9dc0;
+  --accent: #8b5cf6;
+  --accent-2: #ec4899;
+  --pendiente: #f59e0b;
+  --viendo: #38bdf8;
+  --visto: #34d399;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(139, 92, 246, .15), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(236, 72, 153, .10), transparent 60%),
+    var(--bg);
+  line-height: 1.5;
+}
+
+/* ---------- Accesibilidad ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: .75rem; top: -4rem; z-index: 10;
+  background: var(--accent); color: #fff; padding: .6rem 1rem; border-radius: 10px;
+  transition: top .2s;
+}
+.skip-link:focus { top: .75rem; }
+
+:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* ---------- Cabecera ---------- */
+.hero {
+  background: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 45%, #ec4899 100%);
+  padding: 3.5rem 1.25rem 4.5rem;
+  text-align: center;
+  position: relative;
+  border-bottom-left-radius: 36px;
+  border-bottom-right-radius: 36px;
+  box-shadow: 0 12px 40px rgba(139, 92, 246, .25);
+}
+.hero__inner { max-width: 900px; margin: 0 auto; }
+.hero__title {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .3);
+}
+.hero__sub { margin: .5rem 0 1.5rem; color: rgba(255, 255, 255, .85); }
+.hero__counter { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin: 0; }
+.pill {
+  background: rgba(10, 10, 30, .35);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .2);
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  font-size: .95rem;
+}
+.pill strong { font-size: 1.15rem; }
+.pill--pending { background: rgba(245, 158, 11, .25); border-color: rgba(245, 158, 11, .5); }
+
+/* ---------- Layout ---------- */
+.container { max-width: 1200px; margin: -2rem auto 0; padding: 0 1.25rem 3rem; position: relative; z-index: 1; }
+
+.toolbar {
+  display: flex; flex-direction: column; gap: 1rem;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 760px) {
+  .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+.search { position: relative; flex: 1; max-width: 420px; }
+.search__icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search input {
+  width: 100%;
+  font: inherit; color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .7rem 1rem .7rem 2.8rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139, 92, 246, .35); }
+
+/* ---------- Chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  font: inherit; font-size: .9rem; color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .45rem .9rem;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: .45rem;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.chip:hover { color: var(--text); transform: translateY(-1px); }
+.chip__count {
+  background: rgba(255, 255, 255, .1);
+  border-radius: 999px; padding: 0 .5rem; font-size: .78rem; min-width: 1.5rem; text-align: center;
+}
+.chip[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+}
+.chip[aria-pressed="true"] .chip__count { background: rgba(0, 0, 0, .25); }
+
+.results-info { color: var(--muted); font-size: .9rem; margin: 1.25rem .25rem .75rem; min-height: 1.4em; }
+
+/* ---------- Grid de tarjetas ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.1rem;
+}
+@media (min-width: 640px)  { .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.4rem; } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); } }
+
+.card {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  transition: transform .3s ease, box-shadow .3s ease;
+  animation: aparecer .45s ease both;
+}
+.card:hover, .card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(139, 92, 246, .3);
+}
+.card__img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  transition: transform .5s ease;
+}
+.card:hover .card__img, .card:focus-within .card__img { transform: scale(1.06); }
+
+/* Placeholder con iniciales cuando falla la imagen */
+.card__ph {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; font-weight: 800; letter-spacing: .05em;
+  color: rgba(255, 255, 255, .85);
+  background: linear-gradient(135deg, #4c1d95, #be185d);
+}
+
+/* Título sobre degradado inferior */
+.card__info {
+  position: absolute; inset: auto 0 0 0;
+  padding: 2.6rem .8rem .8rem;
+  background: linear-gradient(to top, rgba(5, 5, 15, .95) 15%, rgba(5, 5, 15, .6) 60%, transparent);
+}
+.card__title {
+  margin: 0; font-size: .95rem; font-weight: 600; line-height: 1.25;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card__nota { margin: .25rem 0 0; font-size: .75rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Insignia de estado */
+.badge {
+  position: absolute; top: .6rem; left: .6rem;
+  font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  padding: .25rem .6rem; border-radius: 999px;
+  color: #10101c; background: var(--muted);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+}
+.badge--pendiente { background: var(--pendiente); }
+.badge--viendo    { background: var(--viendo); }
+.badge--visto     { background: var(--visto); }
+
+/* ---------- Skeleton ---------- */
+.skeleton {
+  aspect-ratio: 2 / 3; border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--surface) 30%, #262850 50%, var(--surface) 70%);
+  background-size: 200% 100%;
+  animation: brillo 1.3s linear infinite;
+}
+
+/* ---------- Estados vacío / error ---------- */
+.state {
+  text-align: center; max-width: 520px; margin: 2.5rem auto;
+  padding: 2rem 1.5rem;
+  background: var(--bg-2); border: 1px dashed var(--border); border-radius: var(--radius);
+  color: var(--muted);
+}
+.state__icon { font-size: 2.6rem; margin-bottom: .5rem; }
+.state h2 { color: var(--text); margin: 0 0 .5rem; font-size: 1.25rem; }
+.state p { margin: .4rem 0; }
+.state code { background: var(--surface); padding: .1rem .45rem; border-radius: 6px; color: var(--text); font-size: .85em; }
+.state--error { border-color: rgba(244, 63, 94, .5); }
+.btn {
+  margin-top: .8rem; font: inherit; color: #fff; cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: 0; border-radius: 999px; padding: .55rem 1.2rem;
+}
+
+[hidden] { display: none !important; }
+
+.footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.5rem 1rem 2.5rem; }
+.footer p { margin: 0; }
+.footer code { color: var(--text); }
+
+/* ---------- Animaciones ---------- */
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes brillo { to { background-position: -200% 0; } }
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover, .card:focus-within { transform: none; }
+  .card:hover .card__img, .card:focus-within .card__img { transform: none; }
+}
