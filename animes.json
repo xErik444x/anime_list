@@ -7,6 +7,14 @@
       "estado": "pendiente",
       "plataforma": "Netflix",
       "link": "https://www.netflix.com/title/81765022"
+    },
+    {
+      "titulo": "Overgeared",
+      "tituloOriginal": "Tempal: Item no Chikara",
+      "imagen": "https://cdn.myanimelist.net/images/anime/1382/158336.jpg",
+      "estado": "pendiente",
+      "plataforma": "Crunchyroll",
+      "link": "https://www.crunchyroll.com/watch/GE00384228JAJP/legendary-class"
     }
   ]
 }
